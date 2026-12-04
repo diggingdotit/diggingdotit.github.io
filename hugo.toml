@@ -6,6 +6,7 @@ enableRobotsTXT = true
 
 [params]
   description = "Development diary, engineering notes and practical references."
+  mainSections = ["diary", "articles", "reference"]
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowPostNavLinks = true
