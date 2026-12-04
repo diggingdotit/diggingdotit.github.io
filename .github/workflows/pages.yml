@@ -23,6 +23,30 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets (Gitleaks)
+        if: github.event_name != 'workflow_dispatch'
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+
+      - name: Check for local paths, private IPs, and ephemeral files
+        run: |
+          set -eu
+          if git ls-files | grep -Eq '(^|/)CHECKPOINT\.md$'; then
+            echo "ERROR: CHECKPOINT.md must not be committed" >&2
+            exit 1
+          fi
+          if git grep -EnI \
+            -e '(/Users/|/home/)[A-Za-z0-9._-]+' \
+            -e '(^|[^0-9])(10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|192\.168\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[0-1])\.[0-9]{1,3}\.[0-9]{1,3})([^0-9]|$)' \
+            -- ':!.github/workflows/pages.yml'; then
+            echo "ERROR: Found local machine path or private IP in tracked files" >&2
+            exit 1
+          fi
 
       - name: Lint Markdown
         uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
