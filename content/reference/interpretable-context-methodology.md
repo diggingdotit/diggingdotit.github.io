@@ -1,5 +1,5 @@
 ---
-title: "Interpretable Context Methodology (ICM)"
+title: "ICM: Folder Structure as Agent Architecture"
 slug: "icm"
 date: 2026-11-26T01:55:00Z
 draft: false
