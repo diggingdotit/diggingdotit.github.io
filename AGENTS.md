@@ -24,6 +24,7 @@ Static Hugo (`PaperMod`) site for **digging.it**, deployed to GitHub Pages.
 
 - **Branches:** Do all work on `development`. Both `main` and `development` are protected (no deletion, no force-push, signed commits, linear history).
 - **Publish:** Commit on `development` → push `development` (runs Gitleaks, hygiene check, and Markdown lint) → fast-forward merge `development` into `main` → push `main` (`lint` → `build` → `deploy`) → switch back to `development` and restart local Hugo.
+- **Shorthand (`ff` / `fwd`):** When the user replies `ff`, `fwd`, or `fast-forward`, run the full publish flow above.
 
 ## Boundaries
 
