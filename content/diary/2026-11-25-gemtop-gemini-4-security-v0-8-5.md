@@ -1,6 +1,6 @@
 ---
 title: "gemtop v0.8.4–v0.8.5: Binary E2E Tests, Gemini 4 & CI Security"
-slug: "gemtop-gemini-4-security-v0-8-5"
+slug: "gemtop-v0-8-5"
 date: 2026-11-25T23:03:00Z
 draft: false
 categories: ["Diary"]

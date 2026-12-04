@@ -1,6 +1,6 @@
 ---
 title: "Interpretable Context Methodology (ICM)"
-slug: "interpretable-context-methodology"
+slug: "icm"
 date: 2026-11-26T01:55:00Z
 draft: false
 categories: ["Reference"]

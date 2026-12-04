@@ -1,6 +1,6 @@
 ---
 title: "digging.it: First Posts, Markdown Lint & Hardened Pages CI"
-slug: "digging-it-publishing-pipeline-and-first-posts"
+slug: "first-posts"
 date: 2026-11-26T02:00:00Z
 draft: false
 categories: ["Diary"]
@@ -53,7 +53,7 @@ Rather than locking the rule into tool-specific frontmatter or using symlinks, I
 
 Direction matters here: every coding agent auto-discovers its own global file (`~/.gemini/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`), not `~/.agents/AGENTS.md`. Having each tool-specific entrypoint redirect inward means only one file is ever maintained, with zero symlinks and zero vendor drift.
 
-I also published the first **Reference** article on the site — [Interpretable Context Methodology (ICM)](/reference/interpretable-context-methodology/) — summarising the methodology and linking directly to Van Clief and McDermott's arXiv paper and Van Clief's YouTube channel as a starting point to revisit later.
+I also published the first **Reference** article on the site — [Interpretable Context Methodology (ICM)](/reference/icm/) — summarising the methodology and linking directly to Van Clief and McDermott's arXiv paper and Van Clief's YouTube channel as a starting point to revisit later.
 
 ## Takeaways
 

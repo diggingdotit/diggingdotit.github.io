@@ -1,6 +1,6 @@
 ---
 title: "gemtop v0.8.3: Splitting the Monolith & Standard Go Layout"
-slug: "gemtop-modularization-v0-8-3"
+slug: "gemtop-v0-8-3"
 date: 2026-10-21T04:22:00+01:00
 draft: false
 categories: ["Diary"]
