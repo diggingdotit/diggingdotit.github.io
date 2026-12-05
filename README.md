@@ -6,7 +6,7 @@ Source repository for [digging.it](https://diggingdotit.github.io/) — a develo
 
 - `content/diary/` — Development diary entries and takeaways
 - `content/reference/` — Practical technical notes, checklists, and curated links (articles, videos, tools, products)
-- `content/articles/` — Longer-form write-ups
+- `content/blog/` — Longer-form write-ups
 - `content/projects/` — GitHub projects index and project pages
 - `hugo.toml` — Site configuration, menus, and permalinks
 - `AGENTS.md` — Project conventions and publishing instructions for coding agents

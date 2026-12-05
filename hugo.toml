@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [params]
   description = "Development diary, engineering notes and practical references."
-  mainSections = ["diary", "articles", "reference"]
+  mainSections = ["diary", "blog", "reference"]
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowPostNavLinks = true
@@ -26,7 +26,7 @@ enableRobotsTXT = true
 [permalinks]
   diary = "/diary/:slug/"
   reference = "/reference/:slug/"
-  articles = "/articles/:slug/"
+  blog = "/blog/:slug/"
 
 [menus]
   [[menus.main]]
@@ -38,8 +38,8 @@ enableRobotsTXT = true
     pageRef = "/reference"
     weight = 20
   [[menus.main]]
-    name = "Articles"
-    pageRef = "/articles"
+    name = "Blog"
+    pageRef = "/blog"
     weight = 30
   [[menus.main]]
     name = "Projects"

@@ -11,7 +11,7 @@ Static Hugo (`PaperMod`) site for **digging.it**, deployed to GitHub Pages.
 ## Tech Stack & Layout
 
 - **Generator & theme:** Hugo Extended (`0.168.0` in CI) + `themes/PaperMod` (git submodule).
-- **Content sections:** `content/diary/`, `content/reference/`, `content/articles/`, `content/projects/`, `content/about.md`.
+- **Content sections:** `content/diary/`, `content/reference/`, `content/blog/`, `content/projects/`, `content/about.md`.
 - **Locale:** UK English (`en-gb` in `hugo.toml`).
 
 ## Content Conventions

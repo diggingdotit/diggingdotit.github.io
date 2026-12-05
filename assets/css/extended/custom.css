@@ -10,32 +10,3 @@
     font-weight: 500;
     line-height: 1.5;
 }
-
-/* Full-content front-page cards (Reference & Articles) */
-.post-entry-full:hover,
-.post-entry-full:focus-within {
-    transform: none;
-}
-
-.post-entry-full .entry-header h2 a {
-    color: var(--primary);
-}
-
-.post-entry-full .entry-header h2 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2rem;
-}
-
-.post-entry-full .post-content {
-    margin: 14px 0 18px 0;
-}
-
-.post-entry-full .post-content h2 {
-    font-size: 1.25rem;
-    margin-top: 1.4rem;
-}
-
-.post-entry-full .post-content h3 {
-    font-size: 1.05rem;
-    margin-top: 1.1rem;
-}

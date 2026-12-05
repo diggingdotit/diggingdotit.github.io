@@ -12,7 +12,7 @@ ShowPostNavLinks: false
 
 - **[Diary](/diary/)** — Day-to-day build logs, engineering decisions, gotchas, and distilled takeaways.
 - **[Reference](/reference/)** — Concise technical notes, checklists, and curated links to useful articles, videos, tools, and products.
-- **[Articles](/articles/)** — Longer-form write-ups on architecture, tooling, and lessons learned.
+- **[Blog](/blog/)** — Longer-form write-ups on architecture, tooling, and lessons learned.
 - **[Projects](/projects/)** — My GitHub projects, both public and in progress.
 
 ## How This Site Is Built
