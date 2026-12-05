@@ -4,7 +4,8 @@ Static Hugo (`PaperMod`) site for **digging.it**, deployed to GitHub Pages.
 
 ## Commands
 
-- **Local preview (keep running):** `hugo server -D --disableFastRender --cleanDestinationDir --port 1313`
+- **Local preview (always spin up automatically):** `hugo server -D --disableFastRender --cleanDestinationDir --port 1313`
+  - Whenever adding or editing any diary, blog, or reference post, automatically start (or verify running) the local Hugo preview server and share the direct `http://localhost:1313/...` preview URL without waiting to be asked.
   - Restart cleanly after branch switches, config changes, or slug edits so browser preview (`http://localhost:1313/`) stays live and accurate.
 - **Production build check:** `hugo --gc --minify`
 
