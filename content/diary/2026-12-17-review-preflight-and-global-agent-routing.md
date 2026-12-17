@@ -33,12 +33,13 @@ To keep both tools consistent, I added a matching **Adversarial Code Review Pre-
 - **Follow the scope recommendation:** Use the `FULL` (`<=10k` LOC) versus `DIFF-SCOPED` (`>10k` LOC) signal to decide whether to inspect every production file or focus on changed files and their peers.
 - **Verify against surrounding code:** Treat the script output as a deterministic starting index rather than a finished audit, verifying every hotspot in context before reporting findings.
 
-## Validation & Clean History
+## Validation, Docs Sync & Clean History
 
-Before committing on `main`, I ran the full validation suite against `tools/review-preflight.sh` (`bash -n`, `shellcheck` with zero warnings, `--help`, and a live smoke test against `ai_toolkit` itself), then landed two atomic Conventional Commits mirroring the repository's existing history:
+Before committing on `main`, I ran the full validation suite against `tools/review-preflight.sh` (`bash -n`, `shellcheck` with zero warnings, `--help`, and a live smoke test against `ai_toolkit` itself), updated `README.md` so the repository index documents `AGENTS.md`, `skills/go-security.md`, `tools/go-local-audit.sh`, and `tools/review-preflight.sh` alongside the AI Personas catalogue, and added `CHECKPOINT.md` to `.git/info/exclude` so ephemeral session state stays unversioned even inside sandboxed shells. Everything landed as three atomic Conventional Commits mirroring the repository's existing history:
 
 - `feat(tools): add review-preflight.sh adversarial review inventory script`
 - `docs(agents): add global routing for review-preflight.sh`
+- `docs(readme): document AGENTS.md, skills, and native pre-flight tools`
 
 ## Takeaways
 
