@@ -35,9 +35,17 @@ To launch cleanly on GitHub, we pruned the 15 pre-public iterative releases (`v0
 - **`golangci-lint`** and **`actionlint`** in `ci.yml` so external pull requests face the same Go and workflow lint gates we run locally.
 - **`main` branch protection** (required CI + Security checks, linear history, no force-push) alongside GitHub Secret Scanning, Push Protection, Dependabot Security Updates, and Private Vulnerability Reporting.
 
+## Taming OpenSSF Scorecard Alerts (12 to 0)
+
+Flipping the repo public immediately triggered CodeQL (**0 findings**) alongside 12 OpenSSF Scorecard SARIF alerts in the Security tab. Triage split cleanly into real supply-chain wins and solo-maintainer quirks:
+
+- **7 real fixes raised to `10/10` (`cf147fc`):** Scoped write permissions from workflow top-level to `jobs.release.permissions` in `release.yml` (`Token-Permissions`), added direct `https://` GitHub Private Vulnerability Reporting links to `SECURITY.md` (`Security-Policy`), replaced four `@latest` `go install` commands in `ci.yml` and `security.yml` with SHA-pinned official Actions (`raven-actions/actionlint`, `golang/govulncheck-action`, `securego/gosec`, `gitleaks/gitleaks-action`), and added two zero-dependency Go native fuzz tests (`FuzzParseUsageJSON`, `FuzzSanitizeTerminalString`) to satisfy `Fuzzing`.
+- **5 solo-maintainer / historical quirks dismissed with audit comments:** `Maintained` (repo under 90 days old), `Branch-Protection` and `Code-Review` (GitHub forbids self-approval on PRs), `CII-Best-Practices` (optional manual survey), and `SAST` (`7/10` solely because two pre-CodeQL Dependabot PRs were the only PRs in the last 30 commits on `main`). Keeping Scorecard SARIF upload active while dismissing non-applicable checks as `won't fix` leaves the Security tab at **0 open alerts** without losing regression detection.
+
 ## Takeaways
 
 - **Test against live CLI payloads, not assumed schemas:** Unit tests pass happily against mocked JSON, but one real run of `agy usage --output-format json` immediately revealed the `command.data.groups[].buckets[]` envelope and `remaining_fraction` fields.
 - **Go `os.OpenRoot` still follows intra-directory relative symlinks:** Pairing `os.OpenRoot` with `root.Lstat` and `syscall.O_NOFOLLOW` closes the `Lstat`-to-`Open` race window inside the kernel—and relative-symlink test fixtures ensure the guard is genuinely exercised.
 - **Scope discipline improves UX:** Dropping third-party `Claude/GPT` quota bars removed noise for a Google/Gemini workflow and freed a full vertical row in `80x24` compact mode.
 - **Going public unlocks free supply-chain security:** Guarding public-only jobs (`CodeQL`, `OpenSSF Scorecard`, `SLSA` attestations) with `if: ${{ !github.event.repository.private }}` lets you prepare workflows safely while private and have them activate automatically on launch.
+- **Triage Scorecard alerts rather than silencing SARIF:** Fixing the genuine supply-chain items (job-scoped permissions, SHA-pinned Actions, native Go fuzzing) and dismissing solo-maintainer/repo-age checks with clear audit comments keeps the Security tab at zero while preserving automated regression alerts.
