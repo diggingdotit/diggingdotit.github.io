@@ -34,9 +34,14 @@ Push/PR CI (`ci.yml`) stays focused on the deprecation gate so a surprise Google
 
 Because `#31` updated end-user runtime pricing and deprecation behaviour, we cut and signed **`v1.20261224.2`** straight away. Switching to Go-safe CalVer (`v1.YYYYMMDD.N`) made a second same-day release completely frictionless: `go-local-audit.sh` passed 9/9 packages (`-race -count=3`, `0` `gosec`, `0` `govulncheck`, `0` `golangci-lint`), `main` fast-forwarded cleanly to `3dd7803`, and `release.yml` kicked off cross-platform builds and SLSA provenance attestations automatically.
 
+## Pruning Orphaned Pre-Public Tags
+
+We also cleaned up 15 legacy Git tags (`v0.8.2`–`v0.13.1`, 13 of which still lived on `origin`) left behind when pre-public GitHub Releases were deleted before `gemtop` went public at `v0.14.0`. After pruning, local tags, `origin`, and GitHub Releases have exact 3-tag parity (`v0.14.0`, `v1.20261224.1`, `v1.20261224.2`). Rather than adding a weekly GitHub Actions cron job (which would add maintenance and `contents: write` blast radius for a one-time historical artefact), we opted for the simpler habit of `gh release delete <tag> --cleanup-tag` whenever retiring a future release.
+
 ## Takeaways
 
 - **Never file audit output blindly:** Triaging against `main` and our pure-Gemini scope kept the public issue tracker clean and prevented duplicate or off-mission issues.
 - **Prefix deprecation rules need explicit sibling exclusions:** Matching `gemini-2.5-flash-*` without excluding `gemini-2.5-flash-lite` silently breaks active sibling tiers; `ExcludePrefixes` makes the rule exact.
 - **Push freshness checks into scheduled CI, not runtime code:** A 15-second daily GitHub Actions job against `ai.google.dev/*.md.txt` catches new GA models, date-based price flips, and deprecations within 24 hours whilst preserving `gemtop`'s zero-phone-home security boundary.
 - **CalVer removes release hesitation:** Cutting `v1.20261224.2` minutes after `v1.20261224.1` had zero version-numbering bike-shedding and kept users' embedded defaults current immediately.
+- **Know when *not* to automate:** Daily CI made sense for external Google model drift; for one-off orphaned tags, `gh release delete <tag> --cleanup-tag` beats another cron workflow.
