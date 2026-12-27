@@ -36,7 +36,7 @@ jobs:
       - name: Check for local paths, private IPs, and ephemeral files
         run: |
           set -eu
-          if git ls-files | grep -Eq '(^|/)CHECKPOINT\.md$'; then
+          if grep -Eq '(^|/)CHECKPOINT\.md$' < <(git ls-files); then
             echo "ERROR: CHECKPOINT.md must not be committed" >&2
             exit 1
           fi
@@ -69,7 +69,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: '0.168.0'
+          hugo-version: '0.173.1'
           extended: true
 
       - name: Build site
